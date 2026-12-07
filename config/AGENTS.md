@@ -14,7 +14,7 @@
 - **수식 충돌 방지**: 달러 금액·티커·쉘 변수는 `\$` 이스케이프 또는 백틱(`` `$AAPL` ``, `` `$100` ``)으로 감싸 KaTeX 오작동 차단.
 - **컨텍스트·도구 절약**:
   - **부분 열람**: 대용량 파일 전체 열람 및 미변경 파일 재열람 금지 (검색으로 위치 특정 후 필요 라인만 열람).
-  - **출력 캡핑**: 탐색 시 `node_modules`, `.git`, `dist`, `venv`, `.venv`, `target`, `*.lock` 제외; 빌드·테스트·로그는 요약·에러 위주로 필터링.
+  - **출력 캡핑**: 탐색 시 `node_modules`, `.git`, `dist`, `venv`, `.venv`, `target`, `_archive`, `*.lock` 제외; 빌드·테스트·로그는 요약·에러 위주로 필터링.
   - **편집·격리**: 부분 편집(`edit_file`) 우선, 다수 파일 조사는 `research` 서브에이전트 위임, 장기 대화·주제 전환 시 `/compact` 또는 세션 정리 1줄 제안.
 
 ## 3. Execution Loop & PDCA Adaptive Model Strategy
@@ -49,3 +49,13 @@
 - **`Reuse-Before-Build`**: 스크립트 작성·복합 CLI 실행 전 시스템 `<skills>` 목록을 우선 확인하고, `.agents/`가 존재하는 프로젝트에 한해 세션 최초 1회 `.agents/knowledge/TOOLS.md`를 조회해 기존 도구·런타임 경로(`.venv`, `pnpm`, `cargo` 등)를 재사용한다.
 - **레시피 즉시 기록**: 시행착오를 해결해 확립한 실행 명령·플래그·트러블슈팅 레시피는 `.agents/knowledge/TOOLS.md`에 1~2줄로 즉시 갱신한다 (`.agents/` 존재 시).
 - **`Skillification`**: 2회 이상 재사용되거나 절차가 복합적인 커스텀 스크립트는 일회성(`scratch/`)으로 폐기하지 않고 프로젝트 도구 폴더 또는 `.agents/skills/<도구명>/SKILL.md`(하위 `scripts/` 포함)로 패키징한다.
+
+## 8. Workspace Directory Governance
+- **루트 청결 원칙**: Workspace 루트(`C:\Workspace`) 직하에 임의 파일·비표준 폴더·루트 `.git`/`.agents` 생성 절대 금지. 모든 자산은 아래 6대 표준 폴더 하위로만 격리 배치한다.
+- **6대 표준 폴더 역할**:
+  - `projects/`: 정규 개발·운영 프로젝트 (`projects/<name>/`, 프로젝트별 독립 Git 및 `.agents/` 운영).
+  - `lab/`: PoC·프로토타입·단기 실험 샌드박스 (`lab/<topic>/`, 정규화 시 `projects/` 승격, 종료 시 `_archive/` 이관·정리).
+  - `tools/`: 단일 프로젝트에 종속되지 않는 범용 스크립트·CLI 유틸리티 (`§7 Skillification` 공용 도구 배치처).
+  - `knowledge/`: 범용 기술 노트·도메인 레퍼런스 허브 (개별 프로젝트 지식은 각 프로젝트 `.agents/knowledge/`에 격리).
+  - `_meta/`: 워크스페이스 인프라 및 전역 프롬프트·스킬·훅 SSOT 관리 (예: `_meta/global-prompts`).
+  - `_archive/`: 완료·중단·폐기 자산 보관소 (명시적 지시 전 탐색·인덱싱·수정 금지).
