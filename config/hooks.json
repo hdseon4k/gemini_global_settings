@@ -1,0 +1,27 @@
+{
+  "block-browser-automation": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "invoke_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"./hooks/block-browser.ps1\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "browser_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"./hooks/block-browser.ps1\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
