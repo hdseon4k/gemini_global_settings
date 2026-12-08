@@ -7,7 +7,7 @@ description: 신규 프로젝트 표준 구조(.agents/) 생성 및 지식 저�
 
 ## 실행 절차
 1. **경로 가드 및 목표 확인**:
-   - CWD가 Workspace 루트(`C:\Workspace`)인 경우 루트 직하(`.agents/`, `.git/`) 초기화를 금지하고, 목적별 하위 경로(정규 `projects/<명칭>/`, 실험 `lab/<주제>/`, 메타 `_meta/<명칭>/`)를 먼저 확인·생성해 해당 경로 기준으로 진행한다.
+   - CWD가 Workspace 루트(`C:\Workspace`)인 경우 루트 직하(`.agents/`, `.git/`) 초기화를 금지하고, 7대 표준 폴더 하위 경로(역할 직속 `roles/<ROLE>/<NAME>/`, 전사 정규 `projects/<NAME>/`, 실험 `lab/<TOPIC>/`, 메타 `_meta/<name>/`)를 먼저 확인·생성해 해당 경로 기준으로 진행한다 (역할·프로젝트 폴더명은 **영문 대문자** 원칙 적용).
    - 요구사항 미입력 시 단답형 질의 (`목표/요구사항 입력 요망:`).
 2. **표준 디렉터리 구성 (대상 프로젝트 루트)**:
    - `.agents/rules/`, `.agents/skills/`, `.agents/knowledge/`

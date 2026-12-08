@@ -44,7 +44,7 @@ powershell -ExecutionPolicy Bypass -File .\sync.ps1
 - **PDCA 적응형 모델 라우팅**: 작업 단계(`Plan` / `Do` / `Check` / `Action` / `Lookup`)와 모델 체급을 매핑하여 토큰 낭비와 저스펙 재작업을 방지합니다.
 - **브라우저 자동 검증 차단**: `hooks.json`과 `block-browser.ps1`을 통해 AI의 브라우저 자동 실행·조작을 전역 차단합니다.
 - **로컬 컨텍스트 격리**: 세션 아티팩트 및 개별 프로젝트 지식 베이스(`.agents/knowledge/`)는 각 프로젝트 로컬 환경에 격리 보관합니다.
-- **Workspace 6대 폴더 거버넌스**: Workspace 루트(`C:\Workspace`) 직하 오염을 차단하고 `projects/`, `lab/`, `tools/`, `knowledge/`, `_meta/`, `_archive/` 6대 표준 디렉터리로 역할을 격리합니다.
+- **Workspace 7대 폴더 거버넌스**: Workspace 루트(`C:\Workspace`) 직하 오염을 차단하고 `roles/`, `projects/`, `lab/`, `tools/`, `knowledge/`, `_meta/`, `_archive/` 7대 표준 디렉터리로 역할·수명주기를 격리하며, 산하 역할·프로젝트 폴더명은 영문 대문자로 통일합니다.
 
 ## Legacy Archive
 

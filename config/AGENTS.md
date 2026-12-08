@@ -51,11 +51,12 @@
 - **`Skillification`**: 2회 이상 재사용되거나 절차가 복합적인 커스텀 스크립트는 일회성(`scratch/`)으로 폐기하지 않고 프로젝트 도구 폴더 또는 `.agents/skills/<도구명>/SKILL.md`(하위 `scripts/` 포함)로 패키징한다.
 
 ## 8. Workspace Directory Governance
-- **루트 청결 원칙**: Workspace 루트(`C:\Workspace`) 직하에 임의 파일·비표준 폴더·루트 `.git`/`.agents` 생성 절대 금지. 모든 자산은 아래 6대 표준 폴더 하위로만 격리 배치한다.
-- **6대 표준 폴더 역할**:
-  - `projects/`: 정규 개발·운영 프로젝트 (`projects/<name>/`, 프로젝트별 독립 Git 및 `.agents/` 운영).
-  - `lab/`: PoC·프로토타입·단기 실험 샌드박스 (`lab/<topic>/`, 정규화 시 `projects/` 승격, 종료 시 `_archive/` 이관·정리).
+- **루트 청결 및 대문자 명명 원칙**: Workspace 루트(`C:\Workspace`) 직하에 임의 파일·비표준 폴더·루트 `.git`/`.agents` 생성 절대 금지. 모든 자산은 아래 **7대 표준 폴더**(소문자) 하위로만 격리 배치하며, 각 표준 폴더 산하의 **역할·프로젝트 폴더명은 모두 영문 대문자**(예: `roles/CTO`, `roles/CTO/THERMOSEP`, `projects/TSQAS`, `lab/NEXUS-EDGE`)로 통일한다 (`_meta/global-prompts` 등 인프라 저장소 제외).
+- **7대 표준 폴더 역할 및 수명주기(Lifecycle)**:
+  - `roles/`: C-Level 사내 역할별 상시 직무·전략·초기 기획 및 역할 직속 프로젝트 허브 (`roles/<ROLE>/`, 예: `CEO`, `CFO`, `CLO`, `CTO`). 역할 내부에서 과제를 수행하다가 전사 공식 실험·제품으로 전환 시 `lab/` 또는 `projects/`로 승격한다.
+  - `projects/`: 전사 공식 개발·운영·상용 IP 프로젝트 (`projects/<NAME>/`, 프로젝트별 독립 Git 및 `.agents/` 운영).
+  - `lab/`: 전사 기술 PoC·프로토타입·단기 실험 샌드박스 (`lab/<TOPIC>/`, 정규화 시 `projects/` 승격, 종료 시 `_archive/` 이관·정리).
   - `tools/`: 단일 프로젝트에 종속되지 않는 범용 스크립트·CLI 유틸리티 (`§7 Skillification` 공용 도구 배치처).
-  - `knowledge/`: 범용 기술 노트·도메인 레퍼런스 허브 (개별 프로젝트 지식은 각 프로젝트 `.agents/knowledge/`에 격리).
+  - `knowledge/`: 역할·프로젝트 무관 범용 기술 노트·도메인 레퍼런스 허브 (개별 지식은 각 역할·프로젝트 `.agents/knowledge/`에 격리).
   - `_meta/`: 워크스페이스 인프라 및 전역 프롬프트·스킬·훅 SSOT 관리 (예: `_meta/global-prompts`).
   - `_archive/`: 완료·중단·폐기 자산 보관소 (명시적 지시 전 탐색·인덱싱·수정 금지).
