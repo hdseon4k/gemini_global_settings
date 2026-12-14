@@ -23,5 +23,15 @@
         ]
       }
     ]
+  },
+  "pdca-model-router": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"./hooks/model-router.ps1\"",
+        "timeout": 5
+      }
+    ]
   }
 }

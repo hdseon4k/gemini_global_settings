@@ -10,6 +10,7 @@ $ManagedRelPaths = @(
     'AGENTS.md',
     'hooks.json',
     'hooks\block-browser.ps1',
+    'hooks\model-router.ps1',
     'skills\project-registration\SKILL.md',
     'skills\session-archiving\SKILL.md'
 )
