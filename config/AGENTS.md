@@ -35,20 +35,20 @@
    - **회고 및 예방**: 장애·버그·반복 실패 해결 시 짧은 **Post-mortem(원인·해결·예방)**을 정리하고, 재발 방지를 위한 `.agents/rules/` 규칙 추가, `.agents/skills/` 업데이트, 또는 `.agents/knowledge/TOOLS.md` 레시피 반영을 제안한다.
 
 ## 4. Model Routing & Reasoning Optimization
-체급 위계(**`Carbon` > `Neon` > `Hydrogen`**)와 추론 깊이(`thinking_level`: `Low` / `Medium` / `High`)를 **2축 기준(모델 체급 = 지식·추상화 깊이, Thinking Effort = 불확실성·탐색 예산)**과 **Prompt Cache 손익분기**에 맞춰 동적으로 배치한다.
+체급 위계(**`Carbon` > `Neon` > `Helium`**)와 추론 깊이(`thinking_level`: `Low` / `Medium` / `High`)를 **2축 기준(모델 체급 = 지식·추상화 깊이, Thinking Effort = 불확실성·탐색 예산)**과 **Prompt Cache 손익분기**에 맞춰 동적으로 배치한다.
 
 ### 2축 매트릭스 및 단계별 권장 배치
 | 단계 | 권장 모델 & `thinking_level` | 대상 작업 | 세션 전략 및 실행 원칙 |
 | :--- | :--- | :--- | :--- |
 | **Plan** [고난도 설계·분석] | `Carbon (High)` *(표준 설계: `Neon (High)`)* | 아키텍처·동시성 설계, 고난도 RCA, 다중 SSOT 교차 검증, ADR 수립 | 도메인 깊이 유지, 계획 문서(`Plan_*.md`/`PLAN*.md`) 상단 **`Execution Manifest`** 작성 후 승인 대기 |
-| **Do** [동적 Tier 구현] | **Tier 1**: `Hydrogen (Low/Medium)`<br>**Tier 2**: `Neon (Medium)` *(단순 패치: `Neon (Low)`)*<br>**Tier 3**: `Neon (High)` | **Tier 1**: 명세 완결·정형 1~2개 파일<br>**Tier 2**: 표준 멀티파일 구현·리팩토링<br>**Tier 3**: 복잡한 상태·동시성·다중 모듈 연동 | 계획 승인 후 `/new` 분리(`Execution Manifest` 처방 준수), 최소 `diff` + **Batch Tooling** |
+| **Do** [동적 Tier 구현] | **Tier 1**: `Helium (Low/Medium)`<br>**Tier 2**: `Neon (Medium)` *(단순 패치: `Neon (Low)`)*<br>**Tier 3**: `Neon (High)` | **Tier 1**: 명세 완결·정형 1~2개 파일<br>**Tier 2**: 표준 멀티파일 구현·리팩토링<br>**Tier 3**: 복잡한 상태·동시성·다중 모듈 연동 | 계획 승인 후 `/new` 분리(`Execution Manifest` 처방 준수), 최소 `diff` + **Batch Tooling** |
 | **Check** [캐시 결합 검증] | **`Do` 동일 모델 유지** *(심층 감사: `Carbon (Medium)`)* | 단위 테스트, 정적 분석(린트·타입체크), 회귀 검증, 코드 리뷰 | **일반 `Check`는 `Do`와 동일 세션·모델 유지(Prompt Cache 보존)**; 심층 감사·2회 실패 시에만 `/new` 분리 |
-| **Act** [정리] | `Hydrogen (Low)` | 코드 포매팅·클린업, `STATUS.md`·장부 갱신, `session-archiving`, 정형 Git 정리 | `/new` 후 추론 최소화, 부연 설명 없이 즉각 실행 후 3줄 이하(`✅`) 보고 |
+| **Act** [정리] | `Helium (Low)` | 코드 포매팅·클린업, `STATUS.md`·장부 갱신, `session-archiving`, 정형 Git 정리 | `/new` 후 추론 최소화, 부연 설명 없이 즉각 실행 후 3줄 이하(`✅`) 보고 |
 | **Act** [재설계·돌파] | `Carbon (High)` | 2회 연속 실패 돌파, 구조적 결함·병목 RCA 및 아키텍처 재설계 (`Plan` 환류) | `/new` 분리, 원인·재설계안 제시 후 사전 승인 대기 |
-| **Lookup** [단순 조회] | `Hydrogen (Low)` | 로그·문서·설정·수치 단답 조회, 파일 탐색, 단순 포맷 변환 | **불확실한 신규 작업 진입 관문**으로도 활용; 3줄 이하 개조식(`✅`) 즉각 출력 |
+| **Lookup** [단순 조회] | `Helium (Low)` | 로그·문서·설정·수치 단답 조회, 파일 탐색, 단순 포맷 변환 | **불확실한 신규 작업 진입 관문**으로도 활용; 3줄 이하 개조식(`✅`) 즉각 출력 |
 
 - **PDCA 모델 전환 안내 의무화** (`§2` 사족·줄수 제한보다 우선; 현재 모델이 권장 모델과 일치하거나 활성 세션 캐시 유지가 유리한 경우 생략):
-  - **① 사전 상향 게이트 (실행 전 중단)**: 확인된 현재 모델이 **`Hydrogen`**인 상태에서 `Plan`·`Tier 2+ Do`·`Check`를 요청받거나(단, `Execution Manifest`가 `Hydrogen`을 허용한 `@PLAN*.md` / `@Plan_*.md` 참조 구현 및 후속 `Check`는 예외 허용하며, 2회 연속 실패 또는 계획 이탈 시 상향), **`Neon` 이하**에서 **고난도 아키텍처 설계·동시성·2회 반복 실패 돌파(`Act [재설계]`)**를 요청받은 경우 실행을 멈추고 다음 1줄만 출력한다:
+  - **① 사전 상향 게이트 (실행 전 중단)**: 확인된 현재 모델이 **`Helium`**인 상태에서 `Plan`·`Tier 2+ Do`·`Check`를 요청받거나(단, `Execution Manifest`가 `Helium`을 허용한 `@PLAN*.md` / `@Plan_*.md` 참조 구현 및 후속 `Check`는 예외 허용하며, 2회 연속 실패 또는 계획 이탈 시 상향), **`Neon` 이하**에서 **고난도 아키텍처 설계·동시성·2회 반복 실패 돌파(`Act [재설계]`)**를 요청받은 경우 실행을 멈추고 다음 1줄만 출력한다:
     `🔄 [PDCA 모델 가이드] 본 [단계] 작업은 [권장 모델] 전환 후 진행을 권장합니다. 전환 후 재지시하거나 현 모델 강행을 알려주세요.`
   - **② 단계 종료 핸드오프 블록 (분기점 예고)**: `Plan`·`Do`·`Check` 완료 후 권장 티어나 세션 전략이 달라지는 다음 단계 진입 시, 응답 말미에 다음 1~2줄을 출력한다(`/new` 권장 시 1줄 복붙 프롬프트 포함):
     `🔄 [PDCA 핸드오프] 다음 [다음 단계]: [권장 모델 (Effort)] | [현 세션 유지 또는 /new]`

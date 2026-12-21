@@ -104,7 +104,7 @@ try {
 
     $curTier = ''
     $curEffort = ''
-    if ($curModelRaw -match '(?i)(carbon|neon|hydrogen)') {
+    if ($curModelRaw -match '(?i)(carbon|neon|helium|hydrogen)') {
         $curTier = $Matches[1].ToLower()
     }
     if ($curModelRaw -match '(?i)(low|medium|high)') {
@@ -152,17 +152,18 @@ try {
 
         if ($null -ne $planFile) {
             $headText = (Get-Content -LiteralPath $planFile -TotalCount 25 -Encoding UTF8 -ErrorAction SilentlyContinue) -join "`n"
-            if ($headText -match '(?im)(?:\*\*)?Do(?:\s*\([^\)]*\))?(?:\*\*)?\s*:[^\r\n]*?(Carbon|Neon|Hydrogen)\s*\(\s*(Low|Medium|High)\s*\)') {
-                $recTier = $Matches[1].ToLower()
+            if ($headText -match '(?im)(?:\*\*)?Do(?:\s*\([^\)]*\))?(?:\*\*)?\s*:[^\r\n]*?(Carbon|Neon|Helium|Hydrogen)\s*\(\s*(Low|Medium|High)\s*\)') {
+                $matchedTier = $Matches[1].ToLower()
+                $recTier = if ($matchedTier -eq 'hydrogen') { 'helium' } else { $matchedTier }
                 $recEffort = $Matches[2].ToLower()
                 $sessionStrategy = if ($initSteps -eq 0) { '현 세션 유지' } else { '/new 구현 권장' }
                 $reason = "계획 문서($leafName) Execution Manifest 처방"
             }
             elseif ($headText -match '(?i)Tier\s*([123])') {
                 switch ($Matches[1]) {
-                    '1' { $recTier = 'hydrogen'; $recEffort = 'medium' }
-                    '2' { $recTier = 'neon';     $recEffort = 'medium' }
-                    '3' { $recTier = 'neon';     $recEffort = 'high' }
+                    '1' { $recTier = 'helium'; $recEffort = 'medium' }
+                    '2' { $recTier = 'neon';   $recEffort = 'medium' }
+                    '3' { $recTier = 'neon';   $recEffort = 'high' }
                 }
                 $sessionStrategy = if ($initSteps -eq 0) { '현 세션 유지' } else { '/new 구현 권장' }
                 $reason = "계획 문서($leafName) Tier $($Matches[1]) 처방"
@@ -190,8 +191,8 @@ try {
             $sessionStrategy = '현 세션 유지'
             $reason = if ($recEffort -eq 'low') { 'Do [단순 패치]' } else { 'Do/Check 구현·검증' }
         }
-        elseif ($lastUserInput -match '(?i)(조회|확인|목록|요약|상태|커밋|정리|포맷|세션\s*종료|오늘은\s*여기까지|git\s+status|git\s+log)') {
-            $recTier = 'hydrogen'
+        elseif ($lastUserInput -match '(?i)(조회|확인|목록|요약|상태|내용|뭐야|무엇|알려\s*줘|보여\s*줘|읽어\s*줘|찾아\s*줘|어디|몇\s*(?:개|줄|번)|커밋|정리|포맷|세션\s*종료|오늘은\s*여기까지|git\s+status|git\s+log)') {
+            $recTier = 'helium'
             $recEffort = 'low'
             $isActCleanup = ($lastUserInput -match '(?i)(커밋|정리|포맷|세션\s*종료|오늘은\s*여기까지)')
             $sessionStrategy = if ($initSteps -eq 0) { '현 세션 전환' } elseif ($isActCleanup) { '/new 정리 권장' } else { '현 세션 유지' }
@@ -204,7 +205,7 @@ try {
     }
 
     # Rule 4: Prompt Cache break-even guard (suppress downgrade mid-session when warm cache >= 20k)
-    $tierRank = @{ hydrogen = 1; neon = 2; carbon = 3 }
+    $tierRank = @{ hydrogen = 1; helium = 1; neon = 2; carbon = 3 }
     $isDowngrade = ($tierRank[$recTier] -lt $tierRank[$curTier])
     if ($initSteps -gt 0 -and $cacheReadTokens -ge 20000 -and $consecutiveFailures -lt 2) {
         if ($isDowngrade -and (-not $isActCleanup)) {
@@ -225,7 +226,7 @@ try {
     $banner = "🧭 **[PDCA 동적 라우터]** 현재 ``$curModelRaw`` → 권장 **$recTierTitle ($recEffortTitle)** ($sessionStrategy) · *$reason*"
 
     $termination = ''
-    if ($EnableHardBlock -and $initSteps -eq 0 -and $curTier -eq 'carbon' -and $recTier -eq 'hydrogen') {
+    if ($EnableHardBlock -and $initSteps -eq 0 -and $curTier -eq 'carbon' -and $recTier -eq 'helium') {
         $termination = 'terminate'
     }
 
