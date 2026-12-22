@@ -10,9 +10,12 @@ $ManagedRelPaths = @(
     'AGENTS.md',
     'hooks.json',
     'hooks\block-browser.ps1',
+    'hooks\guard-workspace.ps1',
     'hooks\model-router.ps1',
+    'skills\pdca-routing\SKILL.md',
     'skills\project-registration\SKILL.md',
-    'skills\session-archiving\SKILL.md'
+    'skills\session-archiving\SKILL.md',
+    'skills\workspace-governance\SKILL.md'
 )
 
 # 1. Backup existing global files before sync

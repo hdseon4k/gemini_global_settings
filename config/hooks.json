@@ -24,6 +24,21 @@
       }
     ]
   },
+  "guard-workspace-root": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"./hooks/guard-workspace.ps1\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
   "pdca-model-router": {
     "enabled": true,
     "PreInvocation": [
