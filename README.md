@@ -19,6 +19,8 @@
 │       ├── session-archiving/SKILL.md          # 세션 작업 내역 아카이빙 및 Git 커밋 스킬
 │       └── workspace-governance/SKILL.md       # 7대 폴더 거버넌스·Obsidian·TOOLS.md 규격 스킬
 ├── sync.ps1                                    # ~/.gemini/config/ 자동 백업·배포·SHA-256 검증 스크립트
+├── package.ps1                                 # 오프라인 배포용 Portable ZIP 패키지 생성 스크립트 (dist/ 출력)
+├── portable-overrides.json                     # 배포 패키지용 Portable 프로파일 오버라이드 (7대 폴더·고정 경로 제외)
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -41,6 +43,16 @@ powershell -ExecutionPolicy Bypass -File .\sync.ps1
 1. 기존 `~/.gemini/config/` 관리 대상 파일(및 레거시 `~/.gemini/GEMINI.md`)을 `~/.gemini/backups/prompt_yyyyMMdd_HHmmss/`에 자동 백업
 2. `config/` 하위 9개 SSOT 파일을 `~/.gemini/config/`에 배포
 3. 원본과 배포본의 SHA-256 해시 일치 여부 검증 후 `SYNC_OK` 출력
+
+### 3. 다른 PC 오프라인 배포 패키지 생성
+```powershell
+powershell -ExecutionPolicy Bypass -File .\package.ps1
+```
+
+- `dist/gemini-global-prompts_yyyyMMdd_HHmmss.zip` 및 `.zip.sha256` 생성 (`dist/`는 `.gitignore` 제외)
+- 원본 `config/`는 유지하고, 배포본에만 [portable-overrides.json](portable-overrides.json)을 적용(8개 파일, `guard-workspace.ps1`·7대 폴더·`C:\Workspace` 고정 경로 미포함)
+- 대상 PC에서 압축 해제 후 `install.bat` 더블클릭 또는 `powershell -ExecutionPolicy Bypass -File .\install.ps1` (`-DryRun` 지원) 실행
+- 원하는 위치에 프로젝트 폴더 생성 → Antigravity로 열기 → `"새로운 프로젝트로 등록해줘"` 입력으로 즉시 사용 가능
 
 ## Core Policies
 
